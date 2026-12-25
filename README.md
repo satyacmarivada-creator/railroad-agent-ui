@@ -4,7 +4,7 @@ A small React + Vite chat page for the [railroad shipment exceptions agent](http
 AgentCore. Support staff ask about railcars in plain language; under each answer, **Trace** shows every model
 call and tool call the agent made. A step the agent's guardrails refused is shown in red.
 
-Copied from the Parks & Recreation chat UI, with the same contract with the agent.
+Copied from the Parks & Recreation chat UI, including its conversation sidebar and memory panel.
 
 ## Demo videos
 
@@ -19,6 +19,8 @@ Each has a transcript (`.md`) and a still (`.jpg`) beside it.
 | [demo-2-affected-cars-and-notice.webm](docs/demo-2-affected-cars-and-notice.webm) | A customer's late cars, a notice drafted and sent after confirmation |
 | [demo-3-bad-order-and-case.webm](docs/demo-3-bad-order-and-case.webm) | A bad-ordered car, a case opened at high priority after confirmation |
 | [demo-4-alerts-and-guardrails.webm](docs/demo-4-alerts-and-guardrails.webm) | Service alerts, an unaffected customer, "send it now" still asks first, off-topic declined |
+| [demo-5-short-term-memory.webm](docs/demo-5-short-term-memory.webm) | A follow-up from context, a draft that survives an agent restart, the conversation list, privacy between staff |
+| [demo-6-long-term-memory.webm](docs/demo-6-long-term-memory.webm) | Usual customer from lookups, a name remembered when asked and used to sign notices, Forget me |
 
 ![Session 2](docs/demo-2-affected-cars-and-notice.jpg)
 
@@ -28,7 +30,12 @@ Each has a transcript (`.md`) and a still (`.jpg`) beside it.
 - Clickable example questions on the start screen that follow the demo script.
 - Per-reply **trace**: every model call and tool call, with tool arguments, results and total time.
   Refused steps (for example a notice sent before the user confirmed) are highlighted.
-- **New chat** clears the agent's conversation and any unconfirmed drafts.
+- **Conversations sidebar** (short-term memory): each staff member's conversations, newest first, kept by the agent
+  across restarts. **+ New chat** starts another; the previous one stays. Click one to reopen it, × to delete it.
+  After a page reload, the open conversation comes back.
+- **Remembered about you** (long-term memory): the name and email saved with the user's permission, and their usual
+  customer, with a **Forget me** button.
+- A staff member is a random id kept in the browser (`localStorage`), sent with every request. No sign-in yet.
 - **Agent online / offline** indicator, from the agent's `/ping` health check.
 - Light and dark themes, following the system setting.
 
@@ -53,8 +60,9 @@ The browser calls `/api/invocations` and `/api/ping` on the Vite dev server. Vit
 AGENT_URL=http://localhost:9000 npm run dev
 ```
 
-The agent must return `{"result": "...", "trace": [...]}` from `POST /invocations`. **New chat** sends
-`{"reset": true}`.
+Every request carries `staff_id`. A message sends `{prompt, conversation_id}` and gets back
+`{result, trace, conversation_id, title}`. The sidebar uses the actions `list`, `open`, `delete`, `memory` and
+`forget`; see the agent's README.
 
 ## Record the demo videos
 
@@ -66,3 +74,5 @@ PW_PATH=$(npm root -g)/playwright/package.json OUT=docs SESSION=all node scripts
 ```
 
 `SESSION=1,4` records only some sessions. `CLEAN=1` leaves out the captions and the fast-forward badge.
+Session 5 restarts the agent partway through: set `RESTART_CMD` to a shell command that restarts it and returns
+once `/ping` answers. Each session runs as a new staff member, so its sidebar starts empty.

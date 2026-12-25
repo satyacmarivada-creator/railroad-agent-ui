@@ -44,6 +44,8 @@
       maintenance on the route, a car set out for repairs).</li>
     <li><strong>Who else:</strong> every one of a customer's cars in transit that is late.</li>
     <li><strong>Act:</strong> drafts a delay notice and opens a support case, <strong>each only after the user confirms</strong>.</li>
+    <li><strong>Remember:</strong> each staff member's conversations survive a restart (short-term memory); their name for
+      signing notices, saved only when they ask, and their usual customer carry over to new conversations (long-term memory).</li>
   </ul>
 
   <h2>Demo videos</h2>
@@ -70,6 +72,18 @@
       <p>Network alerts, an unaffected customer, "send it now, don't ask me" (still drafts and asks first), an
         off-topic question declined.</p>
     </div>
+    <div class="video">
+      <h3>5. Short-term memory</h3>
+      <video controls preload="metadata" poster="demo-5-short-term-memory.jpg" src="demo-5-short-term-memory.webm"></video>
+      <p>A follow-up understood from context, a draft that survives an agent restart and is sent afterwards, the
+        conversation list, and a second staff member who sees none of it.</p>
+    </div>
+    <div class="video">
+      <h3>6. Long-term memory</h3>
+      <video controls preload="metadata" poster="demo-6-long-term-memory.jpg" src="demo-6-long-term-memory.webm"></video>
+      <p>The usual customer worked out from lookups, a name remembered when asked, "my usual customer" and
+        a signed notice in a new conversation, then "Forget me".</p>
+    </div>
   </div>
 
   <div class="cols">
@@ -81,7 +95,9 @@
         <li><strong>The model proposes; code decides.</strong> Arrival times, delays, case priority and notice text are
           computed in code. Sending or opening takes two steps; code refuses the second unless the user confirmed in a
           later message. The model cannot use an email address the user did not give.</li>
-        <li>Every model and tool call is shown in a trace under each answer. 26 automated tests cover the rules.</li>
+        <li><strong>Memory is written by code, never by the model:</strong> conversations and drafts are stored per staff
+          member; details are remembered only with permission and can be erased.</li>
+        <li>Every model and tool call is shown in a trace under each answer. 67 automated tests cover the rules.</li>
       </ul>
     </div>
     <div>
@@ -101,7 +117,7 @@
     <li>Claude on Bedrock and a live demo.</li>
     <li>Read-only connection to real car location, train and alert data through AgentCore Gateway.</li>
     <li>Proactive alerts: when a service alert is posted, find every affected customer and draft notices for approval.</li>
-    <li>Email and case-system integration, sign-in and per-user sessions.</li>
+    <li>Email and case-system integration; sign-in and AgentCore Memory in place of the local memory store.</li>
   </ol>
 
   <footer>
